@@ -53,6 +53,123 @@ function love.isVersionCompatible(version) end
 function love.setDeprecationOutput(enable) end
 
 ---
+---Standard callback handlers. Any non-existing index raises an error.
+---
+---@type table<string, function>
+love.handlers = {}
+
+---
+---Initialize love.handlers. This is called in `love.init` once and only be called to reset the handlers!
+---
+---@return nil
+function love.createhandlers() end
+
+---
+---Undocumented table of helper functions. It is not a module: it resides in the love table.
+---
+--- [Open in Browser](https://github.com/love2d/love/blob/11.5/src/modules/love/arg.lua)
+---
+---@class love.arg
+love.arg = {}
+
+---
+---love.arg Option definitions. This describes recognized long options and how many arguments they take.
+---
+---Each option entry has:
+---  - a: number of arguments that follow the option (0 means no additional args),
+---  - set: (optional) boolean set during parsing,
+---  - arg: (optional) table of captured option arguments set during parsing.
+---
+---@type table<string, {a: number, set?: boolean, arg?: table}>
+love.arg.options = {}
+
+---
+---Map of argument indices that were consumed as options or option arguments. During parsing, indices set to 'true' should be skipped when handing args to the game.
+---
+---@type table<number, boolean>
+love.arg.optionIndices = {}
+
+---
+---Parse a single option descriptor m starting at index i of the global arg table. Marks the option as set, captures its arguments into m.arg and marks those indices in love.arg.optionIndices.
+---
+---@param m table # Option descriptor (expects m.a defining number of args to capture).
+---@param i number # Start index in the global arg table where option arguments (if any) begin.
+---@return number n # Number of arguments consumed for this option (m.a).
+function love.arg.parseOption(m, i) end
+
+---
+---Parse recognized long options (of the form "--name") from the global arg table. Populates love.arg.options entries (set/arg) and love.arg.optionIndices. Also determines the "game" start index if "--" is used or if a non-option argument appears.
+---
+---@return nil
+function love.arg.parseOptions() end
+
+---
+---Finds the key in the table with the lowest integral index. The lowest will typically the executable, for instance "lua5.1.exe".
+---
+---@param a table # Table to search (expected numeric indices).
+---@return any value # Value stored at the lowest numeric index (may be string or any type).
+---@return number index # The lowest numeric index found in the table (integer).
+function love.arg.getLow(a) end
+
+---
+---Returns the arguments that are passed to your game via love.load() arguments that were parsed as options are skipped.
+---
+---This filter out any indices marked in love.arg.optionIndices from an arg-like table a. The returned table preserves ordering and shifts indices starting from the low index.
+---
+---@param a table # Arg-like table (e.g. the global arg or a table passed to love.load).
+---@return table out # Filtered argument table suitable to pass to the game.
+function love.arg.parseGameArguments(a) end
+
+---
+---Undocumented table of helper functions. It is not a module: it resides in the love table.
+---
+--- [Open in Browser](https://github.com/love2d/love/blob/11.5/src/modules/love/arg.lua)
+---
+---@class love.arg
+love.path = {}
+
+---
+---Replace any \ with /. Normalize path separators by replacing backslashes with forward slashes.
+---
+---@param p string # Path to normalize.
+---@return string s # Normalized path with forward slashes.
+function love.path.normalslashes(p) end
+
+---
+---Makes sure there is a slash at the end of a path. Ensure the path ends with a trailing forward slash.
+---
+---@param p string # Path to ensure trailing slash on.
+---@return string s # Path with trailing slash.
+function love.path.endslash(p) end
+
+---
+---Checks whether a path is absolute or not.
+---
+---Heuristic check whether a path is absolute. It returns true for POSIX-style absolute paths (leading "/") and for Windows drive-letter prefixes (e.g. "C:").
+---
+---Note: This only inspects the string format and does not query the filesystem.
+---
+---@param p string # Path to check.
+---@return boolean b # True if path looks absolute.
+function love.path.abs(p) end
+
+---
+---Converts any path into a full path.
+---
+---Return a full (absolute) path for p. If p is already absolute (per love.path.abs) it is normalized and returned. Otherwise current working directory is prepended.
+---
+---@param p string # Relative or absolute path.
+---@return string s # Full/absolute path with normalized separators.
+function love.path.getFull(p) end
+
+---
+---Returns the leaf of a full path. Return the final component (leaf) of a path (filename or last directory).
+---
+---@param p string # Path to evaluate.
+---@return string leaf # The final path component (no trailing slash).
+function love.path.leaf(p) end
+
+---
 ---The superclass of all data.
 ---
 ---
